@@ -29,7 +29,6 @@
     },
     "plugins": [
       "expo-router",
-      "./plugins/withPoolakey.js",
       [
         "expo-splash-screen",
         {

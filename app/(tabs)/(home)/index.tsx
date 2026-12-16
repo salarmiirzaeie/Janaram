@@ -1,6 +1,5 @@
 import CourseCard from "@/components/home/course-card";
 import MoodCard from "@/components/home/mood-card";
-import TestCard from "@/components/home/test-card";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
@@ -16,14 +15,6 @@ const index = () => {
           <MoodCard />
         </VStack>
 
-        <VStack space="md" className="my-5 px-5">
-          <HStack className="items-center justify-between">
-            <Text className="text-typography-400 text-sm"> </Text>
-            <Text className="text-typography-700 text-lg font-semiBold"> روانشناس من </Text>
-          </HStack>
-
-          <TestCard />
-        </VStack>
         <VStack space="lg" className="mt-2">
           <HStack className="items-center justify-between mx-5">
             <Text className="text-typography-400 text-sm"> </Text>

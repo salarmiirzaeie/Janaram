@@ -1,24 +1,7 @@
-import authReducer, { setTokens, logout } from "@/redux/auth/auth-slice";
 import moodReducer, { setMood, IMood } from "@/redux/mood/mood-slice";
-import settingsReducer, { setMoodNotification, setNewMeditationsNotification } from "@/redux/settings/settings-slice";
+import settingsReducer, { setMoodNotification } from "@/redux/settings/settings-slice";
 import sleepReducer, { setSleepMode } from "@/redux/sleep-mode/sleep-slice";
 import initializeReducer, { setIsInitialized } from "@/redux/intialize/initialize-slice";
-
-describe("auth slice", () => {
-  it("starts logged out", () => {
-    expect(authReducer(undefined, { type: "@@init" })).toEqual({ accessToken: null, authorized: false });
-  });
-
-  it("stores the token and marks the user authorized", () => {
-    const state = authReducer(undefined, setTokens({ accessToken: "abc" }));
-    expect(state).toEqual({ accessToken: "abc", authorized: true });
-  });
-
-  it("clears everything on logout", () => {
-    const loggedIn = authReducer(undefined, setTokens({ accessToken: "abc" }));
-    expect(authReducer(loggedIn, logout())).toEqual({ accessToken: null, authorized: false });
-  });
-});
 
 describe("mood slice", () => {
   const day = (n: number) => `2025-01-${String(n).padStart(2, "0")}`;
@@ -55,13 +38,11 @@ describe("mood slice", () => {
 });
 
 describe("settings, sleep-mode and initialize slices", () => {
-  it("toggles notification settings independently", () => {
+  it("toggles the mood reminder setting", () => {
     let state = settingsReducer(undefined, { type: "@@init" });
-    expect(state).toEqual({ moodNotification: true, newMeditationsNotification: true });
+    expect(state).toEqual({ moodNotification: true });
     state = settingsReducer(state, setMoodNotification(false));
-    expect(state).toEqual({ moodNotification: false, newMeditationsNotification: true });
-    state = settingsReducer(state, setNewMeditationsNotification(false));
-    expect(state).toEqual({ moodNotification: false, newMeditationsNotification: false });
+    expect(state).toEqual({ moodNotification: false });
   });
 
   it("toggles sleep mode", () => {

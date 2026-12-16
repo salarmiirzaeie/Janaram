@@ -13,7 +13,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@cafebazaar/react-native-poolakey": "^3.1.2",
     "@expo/html-elements": "^0.4.2",
     "@expo/vector-icons": "^14.1.0",
     "@gluestack-ui/actionsheet": "^0.2.53",
@@ -29,15 +28,12 @@
     "@gluestack-ui/spinner": "^0.1.15",
     "@gluestack-ui/textarea": "^0.1.25",
     "@gluestack-ui/toast": "^1.0.9",
-    "@hookform/resolvers": "^5.1.1",
-    "@huggingface/inference": "^4.0.6",
     "@legendapp/motion": "^2.4.0",
     "@react-native-async-storage/async-storage": "^2.1.2",
     "@react-navigation/bottom-tabs": "^7.3.10",
     "@react-navigation/elements": "^2.3.8",
     "@react-navigation/native": "^7.1.6",
     "@reduxjs/toolkit": "^2.8.2",
-    "axios": "^1.9.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "date-fns": "^4.1.0",
     "date-fns-jalali": "^4.1.0-0",
@@ -56,10 +52,8 @@
     "moment-jalaali": "^0.10.4",
     "nativewind": "^4.1.23",
     "npm": "^11.5.1",
-    "openai": "^5.10.1",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "react-hook-form": "^7.61.1",
     "react-native": "0.79.2",
     "react-native-chart-kit": "^6.12.0",
     "react-native-circular-slider": "^1.0.1",
@@ -67,7 +61,6 @@
     "react-native-gesture-handler": "~2.24.0",
     "react-native-gifted-charts": "^1.4.61",
     "react-native-linear-gradient": "^2.8.3",
-    "react-native-otp-verify": "^1.1.8",
     "react-native-reanimated": "~3.17.4",
     "react-native-safe-area-context": "^5.4.0",
     "react-native-screens": "~4.10.0",
@@ -76,8 +69,7 @@
     "react-native-webview": "13.13.5",
     "react-redux": "^9.2.0",
     "redux-persist": "^6.0.0",
-    "tailwindcss": "^3.4.17",
-    "yup": "^1.6.1"
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

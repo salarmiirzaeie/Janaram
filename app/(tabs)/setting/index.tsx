@@ -1,25 +1,20 @@
 import AboutModal from "@/components/settings/about-modal";
-import LogoutModal from "@/components/settings/logout-modal";
 import RulesModal from "@/components/settings/rules-modal";
 import { Divider } from "@/components/ui/divider";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { useAppSelector } from "@/hooks/useAppSelector";
-import useAuth from "@/hooks/useAuth";
 import { AntDesign, Ionicons, Octicons } from "@expo/vector-icons";
-import { router } from "expo-router";
 import React from "react";
 import { Linking, Pressable, ScrollView, Share, Switch } from "react-native";
 import { useDispatch } from "react-redux";
 
 function SettingsScreen() {
   const [aboutModalVisible, setAboutModalVisible] = React.useState(false);
-  const [logoutModalVisible, setLogoutModalVisible] = React.useState(false);
   const [rulesModalVisible, setRulesModalVisible] = React.useState(false);
-  const { moodNotification, newMeditationsNotification } = useAppSelector((state) => state.settings);
+  const { moodNotification } = useAppSelector((state) => state.settings);
   const dispatch = useDispatch();
-  const { logOutUser } = useAuth();
   return (
     <ScrollView className="bg-white flex-1 p-4">
       {/* اعلان‌ها */}
@@ -31,13 +26,6 @@ function SettingsScreen() {
           label="درباره اپلیکیشن"
           onPress={() => {
             setAboutModalVisible(true);
-          }}
-        />
-        <SettingItem
-          icon={<Ionicons name="basket" size={24} color="black" />}
-          label="خرید اشتراک"
-          onPress={() => {
-            router.navigate("/subscription");
           }}
         />
         <SettingItem
@@ -69,13 +57,6 @@ function SettingsScreen() {
           }}
         />
 
-        <SettingItem
-          icon={<Ionicons name="exit" size={24} color="black" />}
-          label="خروج"
-          onPress={() => {
-            setLogoutModalVisible(true);
-          }}
-        />
       </VStack>
       <Divider />
       {/* <VStack className="my-6">
@@ -97,12 +78,6 @@ function SettingsScreen() {
           icon={<AntDesign name="notification" size={24} color="black" />}
           label="یادآوری حال روزانه"
         />
-        <SettingSwitch
-          value={newMeditationsNotification}
-          setValue={(value) => dispatch({ type: "settings/setNewMeditationsNotification", payload: value })}
-          icon={<AntDesign name="notification" size={24} color="black" />}
-          label="اطلاع از مدیتیشن های جدید"
-        />
       </VStack>
       {/* ظاهر و رابط کاربری */}
       {/* <VStack className="my-6">
@@ -120,7 +95,6 @@ function SettingsScreen() {
 
       <AboutModal visible={aboutModalVisible} onClose={() => setAboutModalVisible(false)} />
       <RulesModal visible={rulesModalVisible} onClose={() => setRulesModalVisible(false)} />
-      <LogoutModal visible={logoutModalVisible} onClose={() => setLogoutModalVisible(false)} />
     </ScrollView>
   );
 }

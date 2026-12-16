@@ -1,56 +1,58 @@
 # Janaram (جانارام)
 
-A Persian-language mental-wellness app for Android and iOS: daily mood tracking with charts, guided meditations and breathing exercises, sleep sounds, an AI chat companion, psychological tests, and paid sessions with psychologists.
+A Persian-language mental-wellness app for Android and iOS: daily mood tracking with charts, guided meditations and breathing exercises, and sleep sounds.
 
-Built with **React Native 0.79, Expo 53, TypeScript** and a Next.js backend, [janaram-next](https://github.com/salarmiirzaeie/janaram-next).
+Built with **React Native 0.79, Expo 53, TypeScript**.
+
+> **This is the `serverless` branch.** The app has no backend of its own: no login, no API calls, no accounts. Features that needed the [janaram-next](https://github.com/salarmiirzaeie/janaram-next) server were removed (see below). Everything that remains runs on the device.
 
 ## Features
 
-- **Phone-number login with OTP**, including automatic SMS code reading on Android (`react-native-otp-verify`).
 - **Mood tracking**: nine moods with an optional note per day, a 30-day history kept on the device, and weekly and monthly charts (bar, line, pie).
 - **Meditation and breathing library**: explore, search, and a full-screen audio player that keeps playing in the background (`expo-av`).
 - **Sleep mode**: a dark, low-stimulation theme together with a dedicated sleep-sounds tab.
-- **AI chat companion** with conversation history (the AI provider is called from the backend, not from the app).
-- **Subscriptions** through Cafe Bazaar in-app billing (`@cafebazaar/react-native-poolakey`).
-- **Push notifications** (`expo-notifications`) with per-category settings.
+- **Daily mood reminder** as a local notification (`expo-notifications`), no push server involved.
 - **Persian UX**: right-to-left layout, Jalali calendar (`date-fns-jalali`, `moment-jalaali`), Persian digits.
-- **Over-the-air updates** via `expo-updates`, served by the backend.
+- **Over-the-air updates** via `expo-updates` (hosted by EAS, not by us).
+
+### Removed compared to `main` (they need a server)
+
+| Removed | Why |
+|---|---|
+| Phone/OTP and Google login, logout | needs an auth backend and an SMS provider; the app now opens straight to the home screen |
+| AI chat companion and chat history | the AI provider was called from the backend |
+| Subscriptions (Cafe Bazaar billing) and plans | plan status lived on the server and only controlled the chat limit |
+| Notification inbox, "new meditations" notification toggle | needs server-sent pushes |
+
+Removed dependencies: `@cafebazaar/react-native-poolakey`, `react-native-otp-verify`, `openai`, `@huggingface/inference`, `axios`, `react-hook-form`, `@hookform/resolvers`, `yup`.
+
+### What still touches the network
+
+Meditation audio is streamed from an object-storage bucket (Arvan S3) and some cover images are loaded from external URLs. These are static files, not an application server, but the library is not available offline. Bundling the audio into the app would make it fully offline at the cost of a much larger download.
 
 ## Architecture
 
 ```
 app/                     Expo Router screens (file-based routing)
   (tabs)/                home, explore, sleep, reports, setting
-  login.tsx, verifyOTP.tsx, chat-bot.tsx, player.tsx, subscription.tsx, ...
+  start.tsx, player.tsx
 components/              feature components and the Gluestack UI primitives (components/ui)
-redux/                   Redux Toolkit store, slices (auth, mood, settings, sleep, initialize)
-                         and the RTK Query base API with automatic logout on 401
-services/                RTK Query endpoints (auth, AI chat, plans and upgrades)
-hooks/, context/         auth hook, toast hook, audio player context
+redux/                   Redux Toolkit store, slices (mood, settings, sleep, initialize)
+context/                 audio player context
+database/                bundled JSON catalogues of meditations and sleep sounds
 utils/                   mood chart data builders, Persian digit helpers
 ```
 
-State management in short:
-
-- **Redux Toolkit** holds auth, mood history, settings and onboarding state. Everything except the API cache is persisted with `redux-persist` and AsyncStorage.
-- **RTK Query** talks to the backend. The base query attaches the Bearer token and, when the server answers `401`, logs the user out and resets the API cache.
-- **NativeWind (Tailwind)** and **Gluestack UI** provide styling and components. **Reanimated** drives animations.
+State is held in Redux Toolkit and persisted with `redux-persist` and AsyncStorage. Styling uses NativeWind (Tailwind) and Gluestack UI; animations use Reanimated.
 
 ## Getting started
 
 ```bash
 npm install
-cp .env.example .env     # see the file for what is needed
 npx expo start           # then press a (Android) or i (iOS), or scan the QR code
 ```
 
-The app needs a development build rather than Expo Go because it uses native modules (Poolakey, OTP auto-read):
-
-```bash
-npx expo run:android     # or: eas build --profile development --platform android
-```
-
-The API base URL is set in [`redux/api-slice.ts`](redux/api-slice.ts). To run against a local backend, start [janaram-next](https://github.com/salarmiirzaeie/janaram-next) and point `BASE_URL` at it.
+No `.env` file or API URL is needed. If you build for iOS, run `npx pod-install` (or `npx expo prebuild`) once so the committed `ios/Podfile.lock` drops the removed `react-native-otp-verify` pod.
 
 ## Scripts
 
@@ -64,8 +66,8 @@ The API base URL is set in [`redux/api-slice.ts`](redux/api-slice.ts). To run ag
 
 ## Tests
 
-`npm test` covers the Redux slices (auth, mood history rules, settings), the mood chart builders and Persian utilities, and the API client (Bearer header, automatic logout on `401`, session kept on `500`). CI runs them on every push and pull request.
+`npm test` covers the Redux slices (mood history rules, settings, sleep mode, onboarding) and the mood chart builders and Persian utilities. CI runs them on every push and pull request.
 
 ## Build and release
 
-Builds use [EAS](https://docs.expo.dev/build/introduction/) (`eas.json` defines `development`, `preview` and `production` profiles with matching update channels). Set `EXPO_PUBLIC_BAZAR_RSA_KEY` as an EAS environment variable for production builds.
+Builds use [EAS](https://docs.expo.dev/build/introduction/) (`eas.json` defines `development`, `preview` and `production` profiles with matching update channels).
