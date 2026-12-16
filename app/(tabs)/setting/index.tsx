@@ -1,7 +1,5 @@
 import AboutModal from "@/components/settings/about-modal";
 import MeditationHourActionsheet from "@/components/settings/hour-actionsheet";
-import LogoutModal from "@/components/settings/logout-modal";
-import ProfileCard from "@/components/settings/profile-card";
 import RulesModal from "@/components/settings/rules-modal";
 import { Divider } from "@/components/ui/divider";
 import { HStack } from "@/components/ui/hstack";
@@ -10,8 +8,6 @@ import { VStack } from "@/components/ui/vstack";
 import { useAppSelector } from "@/hooks/useAppSelector";
 import Constants from "expo-constants";
 
-import { isBazaar } from "@/constants/keys";
-import useAuth from "@/hooks/useAuth";
 import { AntDesign, Feather, Ionicons, Octicons } from "@expo/vector-icons";
 import React from "react";
 import {
@@ -27,17 +23,15 @@ import { useDispatch } from "react-redux";
 
 const SettingsScreen = () => {
   const [aboutModalVisible, setAboutModalVisible] = React.useState(false);
-  const [logoutModalVisible, setLogoutModalVisible] = React.useState(false);
   const [rulesModalVisible, setRulesModalVisible] = React.useState(false);
   const [showMeditationSheet, setShowMeditationSheet] = React.useState(false);
   const meditationHour = useAppSelector(
     (state) => state.initialize.meditationTimer
   );
-  const { moodNotification, newMeditationsNotification } = useAppSelector(
+  const { moodNotification } = useAppSelector(
     (state) => state.settings
   );
   const dispatch = useDispatch();
-  const { logOutUser } = useAuth();
 
   return (
     <LinearGradient
@@ -50,8 +44,6 @@ const SettingsScreen = () => {
         contentContainerStyle={{ paddingBottom: 30 }}
       >
         {/* Header */}
-
-        <ProfileCard />
 
         {/* General Section */}
         <View>
@@ -88,17 +80,6 @@ const SettingsScreen = () => {
               />
               <Divider className="my-1" />
               <SettingItem
-                icon={<Ionicons name="basket" size={22} color="#9966CC" />}
-                label="خرید اشتراک"
-                onPress={() =>
-                  dispatch({
-                    type: "initialize/setIsFirstModalShow",
-                    payload: true,
-                  })
-                }
-              />
-              <Divider className="my-1" />
-              <SettingItem
                 icon={<Octicons name="law" size={22} color="#FF9966" />}
                 label="قوانین برنامه"
                 onPress={() => setRulesModalVisible(true)}
@@ -114,19 +95,13 @@ const SettingsScreen = () => {
                     await Share.share({
                       message:
                         "🌿 رفیق، یه اپ فوق‌العاده پیدا کردم برات!\n\n" +
-                        "جانارام یه مدیتیشن هوشمنده که با کمک هوش مصنوعی، تمرین‌ها رو دقیقاً با حال روحی تو کوک می‌کنه.\n\n" +
+                        "جانارام مدیتیشن، صدای خواب و پیگیری حال روزانه رو یه‌جا بهت میده.\n\n" +
                         "✨ توش می‌تونی:\n" +
-                        "- مدیتیشن روزانه مخصوص خودت داشته باشی\n" +
-                        "- با چت‌بات روانشناس حرف بزنی\n" +
-                        "- تمرین خواب و آرامش شبانه انجام بدی\n" +
+                        "- مدیتیشن و تمرین تنفس انجام بدی\n" +
+                        "- با صداهای طبیعت و موسیقی آروم بخوابی\n" +
                         "- روحیاتت رو ثبت کنی و پیشرفتت رو ببینی\n\n" +
-                        "فقط چند دقیقه در روز، آرامش و تمرکزت حسابی بهتر میشه ✨\n\n" +
-                        (isBazaar
-                          ? "📲 دانلود از کافه بازار:\n"
-                          : "📲 دانلود از مایکت:\n") +
-                        (isBazaar
-                          ? "https://cafebazaar.ir/app/com.salarmiirzapour.Janaram"
-                          : "https://myket.ir/app/com.salarmiirzapour.Janaram"),
+                        "📲 دانلود از کافه بازار:\n" +
+                        "https://cafebazaar.ir/app/com.salarmiirzapour.Janaram",
                     });
                   } catch (error) {
                     console.error("Error sharing:", error);
@@ -148,13 +123,6 @@ const SettingsScreen = () => {
                 icon={<Ionicons name="call" size={22} color="#79AED6" />}
                 label="تماس با ما"
                 onPress={() => Linking.openURL("mailto:info@janaram.ir")}
-              />
-              <Divider className="my-1" />
-              <SettingItem
-                icon={<Ionicons name="exit" size={22} color="#FF6B6B" />}
-                label="خروج"
-                onPress={() => setLogoutModalVisible(true)}
-                isDanger
               />
             </LinearGradient>
           </VStack>
@@ -202,18 +170,6 @@ const SettingsScreen = () => {
                   })
                 }
               />
-              <Divider className="my-1" />
-              <SettingSwitch
-                icon={<Feather name="bell" size={22} color="#79AED6" />}
-                label="اطلاع از مدیتیشن های جدید"
-                value={newMeditationsNotification}
-                setValue={(value) =>
-                  dispatch({
-                    type: "settings/setNewMeditationsNotification",
-                    payload: value,
-                  })
-                }
-              />
             </LinearGradient>
           </VStack>
         </View>
@@ -235,10 +191,6 @@ const SettingsScreen = () => {
       <RulesModal
         visible={rulesModalVisible}
         onClose={() => setRulesModalVisible(false)}
-      />
-      <LogoutModal
-        visible={logoutModalVisible}
-        onClose={() => setLogoutModalVisible(false)}
       />
       <MeditationHourActionsheet
         isOpen={showMeditationSheet}

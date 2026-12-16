@@ -14,18 +14,18 @@ const MoodTrackingIntro = () => {
 
   return (
     <VStack className="flex-1 bg-white items-center p-4 justify-between">
-      <ProgressOnboarding onBack={() => router.back()} currentStep={5} totalSteps={8} />
+      <ProgressOnboarding onBack={() => router.back()} currentStep={1} totalSteps={3} />
 
       <VStack space="md" className="flex-1 items-center justify-center">
-        <Text className="text-2xl font-vazirBold mb-8  tracking-wide"> مدیتیشن برا اساس حال روحی </Text>
+        <Text className="text-2xl font-vazirBold mb-8  tracking-wide"> پیگیری حال روحی </Text>
 
         <Image
           source={require("@/assets/images/mood-onboarding.png")} // Cute robot illustration
           style={styles.robotImage}
         />
         <Text className="text-typography-400 font-vazir text-center text-md px-4">
-          حالتت رو ثبت کن و ما با هوش مصنوعی، هر روز تمرینات مدیتیشن‌ مناسب حالت رو پیشنهاد می‌دیم تا مسیر آرامشت رو
-          آسون‌تر پیدا کنی.
+          هر روز حالتت رو ثبت کن و روند حال روحیت رو توی نمودارها ببین. مدیتیشن‌ها و صداهای آرامش‌بخش هم همیشه کنارتن.
+          همه چیز فقط روی گوشی خودت ذخیره می‌شه.
         </Text>
       </VStack>
       <VStack className="w-full p-4">

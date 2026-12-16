@@ -1,46 +1,16 @@
-import { apiSlice } from "@/redux/api-slice";
+import { breathings, findBreathing } from "@/content";
+import { useLocalLazyQuery, useLocalQuery } from "@/services/local/query";
 import { Meditation } from "@/types";
 
-// Define response types
-interface GetBreathingResponse {
-  success: boolean;
-  meditation: Meditation;
-}
+export const useGetBreathingsQuery = (_arg?: null) =>
+  useLocalQuery(() => ({ success: true, data: breathings as Meditation[] }), []);
 
-interface GetBreathingsResponse {
-  success: boolean;
-  data: Meditation[];
-  pagination: {
-    currentPage: number;
-    totalPages: number;
-    totalCount: number;
-    limit: number;
-    hasNextPage: boolean;
-    hasPreviousPage: boolean;
-  };
-}
+export const useGetBreathingQuery = ({ id }: { id: string }) =>
+  useLocalQuery(() => ({ success: true, meditation: findBreathing(id) as Meditation }), [id]);
 
-const breathingAdapter = apiSlice.injectEndpoints({
-  endpoints: (builder) => ({
-    // Get single breathing/meditation
-    getBreathing: builder.query<GetBreathingResponse, { id: string }>({
-      query: ({ id }) => ({
-        url: `breathing/${id}`,
-        method: "GET",
-      }),
-    }),
-    getBreathings: builder.query<GetBreathingsResponse, null>({
-      query: () => ({
-        url: `breathing`,
-        method: "GET",
-      }),
-    }),
-  }),
-});
-
-// Export hooks
-export const {
-  useGetBreathingQuery,
-  useLazyGetBreathingQuery,
-  useGetBreathingsQuery,
-} = breathingAdapter;
+export const useLazyGetBreathingQuery = () =>
+  useLocalLazyQuery(({ id }: { id: string }) => {
+    const meditation = findBreathing(id);
+    if (!meditation) throw new Error("Breathing exercise not found");
+    return { success: true, meditation };
+  });

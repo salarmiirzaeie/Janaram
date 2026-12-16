@@ -1,5 +1,4 @@
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
-import { usePlansQuery } from "@/services/upgrade/upgrade-adapter";
 import { Meditation } from "@/types";
 import { toPersianDigits, typeTopPersian } from "@/utils/persian";
 import { Entypo, Ionicons } from "@expo/vector-icons";
@@ -9,7 +8,6 @@ import React, { memo, useCallback, useRef, useState } from "react";
 import { StyleSheet, TouchableOpacity, useWindowDimensions, View } from "react-native";
 import FastImage from "react-native-fast-image";
 import LinearGradient from "react-native-linear-gradient";
-import { useDispatch } from "react-redux";
 import { Spinner } from "../ui/spinner";
 import { Text } from "../ui/text";
 
@@ -263,25 +261,13 @@ const CourseCard: React.FC<CourseCardProps> = memo(
   ({ index, item }) => {
     const { loadTrack, track, isPlaying } = useAudioPlayer();
     const [isLoading, setLoading] = useState(false);
-    const { data: plans } = usePlansQuery(null);
-    const dispatch = useDispatch();
     const { width } = useWindowDimensions();
     const mounted = useRef(true);
 
-    const isProActive = plans?.data?.plans?.some((p) => p.name === "unlimited" && p.isActive) ?? false;
     const colorSet = getColorSet(item.type, index);
     const isCurrentlyPlaying = track?.id === item.id && isPlaying;
     const { width: cardWidth, height: cardHeight } = getCardSize(width);
 
-    const handleOpenNotProModal = useCallback(() => {
-      dispatch({
-        type: "pro/setShowNotProModal",
-        payload: {
-          message: "🌙 این مدیتیشن مخصوص کاربران Pro است",
-          showNotProModal: true,
-        },
-      });
-    }, [dispatch]);
 
     // const showInterstitial = useCallback(() => {
     //   if (isProActive) return;
@@ -292,19 +278,17 @@ const CourseCard: React.FC<CourseCardProps> = memo(
       if (isLoading) return;
       setLoading(true);
       try {
-        if (item.isPro && !isProActive) return handleOpenNotProModal();
         // showInterstitial();
         await loadTrack(item.id);
       } finally {
         if (mounted.current) setLoading(false);
       }
-    }, [item.id, item.isPro, isProActive, loadTrack, handleOpenNotProModal, isLoading]);
+    }, [item.id, loadTrack, isLoading]);
 
     const handleCardPress = useCallback(() => {
-      if (item.isPro && !isProActive) return handleOpenNotProModal();
       // showInterstitial();
       router.push({ pathname: "/player", params: { id: `${item.id}` } });
-    }, [item.id, item.isPro, isProActive, handleOpenNotProModal]);
+    }, [item.id]);
 
     React.useEffect(() => {
       mounted.current = true;

@@ -1,12 +1,10 @@
 import MoodCard from "@/components/home/mood-card";
-import PsychoCard from "@/components/home/psycho-card";
-import RateAppSheet from "@/components/home/rate-act";
 import Recommends from "@/components/home/recommends";
 import TestCard from "@/components/home/test-card";
+import { breathings, tests } from "@/content";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { useAppSelector } from "@/hooks/useAppSelector";
 import {
   AntDesign,
   Feather,
@@ -17,9 +15,7 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useMemo, useState } from "react";
 import {
-  BackHandler,
   FlatList,
-  Linking,
   ScrollView,
   TouchableOpacity,
   View,
@@ -31,10 +27,6 @@ import Animated, { FadeInUp } from "react-native-reanimated";
 const QuickAccessItem = React.memo(
   ({ item, index }: { item: any; index: number }) => {
     function onPress() {
-      if (item.route === "/psychologist") {
-        Linking.openURL("https://janaram.ir/psychologist");
-        return;
-      }
       if (item.route?.pathname) {
         router.push({
           pathname: item.route?.pathname,
@@ -98,35 +90,19 @@ const QuickAccessGrid = React.memo(({ items }: { items: any[] }) => {
 
 // ========== کامپوننت اصلی ==========
 const Home = () => {
-  const asked = useAppSelector((state) => state.initialize.isCommented);
-  const [showRateModal, setShowRateModal] = useState(false);
   const [isFirstLoad, setIsFirstLoad] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
-      const onBackPress = () => {
-        if (asked) {
-          return false;
-        }
-        setShowRateModal(true);
-        return true;
-      };
-
-      const sub = BackHandler.addEventListener(
-        "hardwareBackPress",
-        onBackPress
-      );
-
       // فقط یک بار انیمیشن اجرا شود
       const timer = setTimeout(() => {
         setIsFirstLoad(false);
       }, 500);
 
       return () => {
-        sub.remove();
         clearTimeout(timer);
       };
-    }, [asked])
+    }, [])
   );
 
   // ========== useMemo برای آیتم‌های دسترسی سریع ==========
@@ -187,15 +163,11 @@ const Home = () => {
           params: { type: "instrumental", title: "بی کلام" },
         },
       },
-    ],
+    ].filter((item) => (item.route === "/tests" ? tests.length > 0 : item.route === "/breathings" ? breathings.length > 0 : true)),
     []
   );
 
   // ========== هندلرها ==========
-  const handleCloseRateModal = useCallback(() => {
-    setShowRateModal(false);
-  }, []);
-
   const handleNavigateToExplore = useCallback(() => {
     router.push("/explore");
   }, []);
@@ -218,24 +190,6 @@ const Home = () => {
     result.push({
       id: "quickAccess",
       render: () => <QuickAccessGrid items={quickAccessItems} />,
-    });
-
-    // Psychologist Section
-    result.push({
-      id: "psychologist",
-      render: () => (
-        <VStack space="md" className="mt-8 px-5">
-          <HStack className="items-center justify-end">
-            <HStack space="sm" className="items-center">
-              <Text className="font-vazirBold text-primary-800 text-xl">
-                روانشناس هوش مصنوعی
-              </Text>
-              <Ionicons name="people" size={22} color="#9966CC" />
-            </HStack>
-          </HStack>
-          <PsychoCard />
-        </VStack>
-      ),
     });
 
     // Recommended Meditations
@@ -264,7 +218,8 @@ const Home = () => {
       ),
     });
 
-    // Self-awareness Test
+    // Self-awareness Test (only when tests were exported into content/tests.json)
+    if (tests.length > 0)
     result.push({
       id: "test",
       render: () => (
@@ -329,10 +284,6 @@ const Home = () => {
         windowSize={5}
         removeClippedSubviews={true}
       />
-
-      {showRateModal && (
-        <RateAppSheet isOpen={showRateModal} onClose={handleCloseRateModal} />
-      )}
     </LinearGradient>
   );
 };

@@ -1,32 +1,34 @@
-import { apiSlice } from "@/redux/api-slice";
+import { tests } from "@/content";
+import { useLocalMutation, useLocalQuery } from "@/services/local/query";
 
-const testAdapter = apiSlice.injectEndpoints({
-  endpoints: (builder) => ({
-    getTests: builder.query<any, any>({
-      query: () => ({
-        url: `tests`,
-        method: "GET",
-      }),
-    }),
-    getSingleTest: builder.query<any, { id: string }>({
-      query: ({ id }) => ({
-        url: `tests/${id}`,
-        method: "GET",
-      }),
-    }),
-    submitTest: builder.mutation<any, { id: string; data: any }>({
-      query: ({ id, data }) => ({
-        url: `tests/${id}/submit`,
-        method: "POST",
-        body: data,
-      }),
-    }),
-  }),
-});
+// Tests are bundled (content/tests.json) and scored on the device, using the same rules the server used:
+// sum the answer scores and pick the interpretation range that contains the total.
+export const useGetTestsQuery = (_arg?: unknown) =>
+  useLocalQuery(
+    () => ({ success: true, data: tests.map(({ questions, ...rest }) => rest) }),
+    []
+  );
 
-// Export hooks
-export const {
-  useGetTestsQuery,
-  useGetSingleTestQuery,
-  useSubmitTestMutation,
-} = testAdapter;
+export const useGetSingleTestQuery = ({ id }: { id: string }) =>
+  useLocalQuery((): { success: boolean; data: any } => {
+    const test = tests.find((t) => t.test_id === id);
+    return { success: !!test, data: test };
+  }, [id]);
+
+export const useSubmitTestMutation = () =>
+  useLocalMutation(({ id, data }: { id: string; data: { answers: { questionId: number; score: number }[] } }) => {
+    const test = tests.find((t) => t.test_id === id);
+    if (!test) throw new Error("test not found");
+    const totalScore = data.answers.reduce((sum, a) => sum + a.score, 0);
+    const range = test.interpretation?.ranges?.find((r: any) => totalScore >= r.min_score && totalScore <= r.max_score);
+    if (!range) throw new Error("score out of range");
+    return {
+      success: true,
+      data: {
+        totalScore,
+        resultTitle: range.title,
+        resultDescription: range.description,
+        meditationSuggestion: range.meditation_suggestion,
+      },
+    };
+  });

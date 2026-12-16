@@ -1,8 +1,7 @@
 // components/BannerAd.tsx
 import { interstitialPlacement } from "@/constants/keys";
-import { usePlansQuery } from "@/services/upgrade/upgrade-adapter";
 import { Adivery } from "adivery";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Dimensions, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -46,13 +45,6 @@ const BannerAd: React.FC<BannerAdProps> = ({
   onError,
 }) => {
   const placementId = "d0fabdbf-c63e-4767-a2d9-0958d8611a82"; // از پنل ادیوری دریافت کنید
-  const { data: plans } = usePlansQuery(null);
-
-  const proPlan = useMemo(
-    () => plans?.data.plans?.find((plan) => plan.name === "unlimited"),
-    [plans?.data.plans]
-  );
-
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -122,23 +114,19 @@ const BannerAd: React.FC<BannerAdProps> = ({
       </View>
     );
   }
-  if (!proPlan?.isActive) {
-    return (
-      <SafeAreaView edges={["bottom"]}>
-        <View style={[styles.container, { height: getBannerHeight() }]}>
-          <AdiveryBanner
-            placementId={placementId}
-            bannerSize={getBannerSizeObject()}
-            onAdLoaded={handleLoad}
-            onAdClicked={handleClick}
-            onError={handleError}
-          />
-        </View>
-      </SafeAreaView>
-    );
-  } else {
-    return null;
-  }
+  return (
+    <SafeAreaView edges={["bottom"]}>
+      <View style={[styles.container, { height: getBannerHeight() }]}>
+        <AdiveryBanner
+          placementId={placementId}
+          bannerSize={getBannerSizeObject()}
+          onAdLoaded={handleLoad}
+          onAdClicked={handleClick}
+          onError={handleError}
+        />
+      </View>
+    </SafeAreaView>
+  );
 };
 const styles = StyleSheet.create({
   container: {

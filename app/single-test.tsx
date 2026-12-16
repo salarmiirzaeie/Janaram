@@ -149,7 +149,7 @@ const SingleTest = () => {
 
             {/* Options */}
             <View className="space-y-3">
-              {currentQuestion.options.map((option, idx) => {
+              {currentQuestion.options.map((option: any, idx: number) => {
                 const isSelected = currentAnswer === option.score;
                 return (
                   <TouchableOpacity

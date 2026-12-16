@@ -1,4 +1,3 @@
-import { usePro } from "@/hooks/usePro";
 import { toPersianDigits, typeTopPersian } from "@/utils/persian";
 import { router } from "expo-router";
 import React, { FC, useCallback } from "react";
@@ -15,14 +14,12 @@ interface IProps {
   index: number;
 }
 const MusicMainCard: FC<IProps> = ({ item, index }) => {
-  const { handleOpenNotProModal, isProActive } = usePro();
   const categoryText = typeTopPersian(item.type) ?? "";
 
   const handleCardPress = useCallback(() => {
-    if (item.isPro && !isProActive) return handleOpenNotProModal();
     // showInterstitial();
     router.push({ pathname: "/player", params: { id: `${item.id}` } });
-  }, [item.id, item.isPro, isProActive, handleOpenNotProModal]);
+  }, [item.id, item.isPro]);
   const colorSet = getColorSet(item.type, index);
 
   return (

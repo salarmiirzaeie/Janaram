@@ -4,6 +4,7 @@ import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { useCustomToast } from "@/hooks/useToast";
 import { setMeditationTimer } from "@/redux/intialize/initialize-slice";
+import { setIsInitialized } from "@/redux/intialize/initialize-slice";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -53,7 +54,8 @@ const TimeSelection = () => {
       return;
     }
     dispatch(setMeditationTimer(selectedHour));
-    router.push("/auth/personalizing");
+    dispatch(setIsInitialized(true));
+    router.replace("/");
   };
 
   const renderHourItem = ({
@@ -83,8 +85,8 @@ const TimeSelection = () => {
       <ProgressOnboarding
         className=""
         onBack={() => router.back()}
-        currentStep={7}
-        totalSteps={8}
+        currentStep={3}
+        totalSteps={3}
       />
       <VStack space="md" className="flex-1 items-center justify-center">
         <Image

@@ -2,7 +2,6 @@ import { Input, InputField, InputSlot } from "@/components/ui/input";
 import { Pressable } from "@/components/ui/pressable";
 import { VStack } from "@/components/ui/vstack";
 import { useGetMeditationsQuery } from "@/services/meditations/meditation-adapter";
-import { usePlansQuery } from "@/services/upgrade/upgrade-adapter";
 import { toPersianDigits } from "@/utils/persian";
 
 import { AntDesign, Feather, Ionicons } from "@expo/vector-icons";
@@ -13,24 +12,11 @@ import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "react-native-linear-gradient";
 import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useDispatch } from "react-redux";
 
 const SearchPage = () => {
   const { data, isLoading } = useGetMeditationsQuery(null);
   const [query, setQuery] = useState("");
-  const { data: plans } = usePlansQuery(null);
-  const proPlan = plans?.data.plans?.find((plan) => plan.name === "unlimited");
-  const dispatch = useDispatch();
 
-  const handleOpenNotProModal = () => {
-    dispatch({
-      type: "pro/setShowNotProModal",
-      payload: {
-        message: "🌙 این مدیتیشن مخصوص کاربران Pro است",
-        showNotProModal: true,
-      },
-    });
-  };
 
   const filteredData = data?.meditations.filter((item) => item.title.includes(query.trim()));
 
@@ -116,10 +102,6 @@ const SearchPage = () => {
                       <Animated.View entering={FadeInUp.duration(400).delay(index * 50)}>
                         <TouchableOpacity
                           onPress={() => {
-                            if (item.isPro && !proPlan?.isActive) {
-                              handleOpenNotProModal();
-                              return;
-                            }
                             // if (!proPlan?.isActive) {
                             //   showAd();
                             // }

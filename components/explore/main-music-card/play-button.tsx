@@ -1,6 +1,5 @@
 import { Spinner } from "@/components/ui/spinner";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
-import { usePro } from "@/hooks/usePro";
 import { Entypo } from "@expo/vector-icons";
 import React, { FC, useCallback, useState } from "react";
 import { TouchableOpacity, View } from "react-native";
@@ -13,19 +12,17 @@ const PlayButton: FC<props> = ({ color, item }) => {
   const { track, loadTrack, isPlaying } = useAudioPlayer();
   const isCurrentlyPlaying = track?.id === item.id && isPlaying;
 
-  const { handleOpenNotProModal, isProActive } = usePro();
 
   const handlePlay = useCallback(async () => {
     if (isLoading) return;
     setLoading(true);
     try {
-      if (item.isPro && !isProActive) return handleOpenNotProModal();
       // showInterstitial();
       await loadTrack(item.id);
     } finally {
       setLoading(false);
     }
-  }, [item.id, item.isPro, isProActive, loadTrack, handleOpenNotProModal, isLoading]);
+  }, [item.id, item.isPro, loadTrack, isLoading]);
   if (isLoading)
     return (
       <View

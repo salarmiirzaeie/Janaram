@@ -1,0 +1,492 @@
+[
+  {
+    "id": "med-1",
+    "title": "بازگشت به سکون",
+    "type": "calm",
+    "file": "/meditations/1.mp3",
+    "image": "https://images.squarespace-cdn.com/content/v1/57b5ef68c534a5cc06edc769/1546445075441-D5QNP4G5K00IHKYHZUAA/calm+meditation",
+    "description": "۱۰ دقیقه آرامش عمیق برای بازگشت به لحظه حال، با تکنیک‌های علمی تن‌آگاهی و ذهن‌آگاهی. راهنمایی صوتی حرفه‌ای + موسیقی آرام‌بخش.",
+    "duration": 7,
+    "isSuggested": false
+  },
+  {
+    "id": "med-2",
+    "title": "مراقبه آرامش و رهایی",
+    "type": "calm",
+    "file": "/meditations/2.mp3",
+    "image": "https://theroyce.com.au/wp-content/uploads/Meditiaion-Image.jpg",
+    "description": "با این مراقبه تمام تنش‌ها و نگرانی‌ها رو از درونتون پاک کنید. با هر بازدم ناراحتی‌ها رو به بیرون فوت کنید و با هر دم انرژی شفابخش عشق رو وارد بدنتون کنید تا همه جا را پاک و  درخشان کند.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-3",
+    "title": "آرامش قلب و جذب معجزه",
+    "type": "calm",
+    "file": "/meditations/3.mp3",
+    "image": "https://static.vecteezy.com/system/resources/thumbnails/028/889/843/small_2x/generative-ai-zen-garden-hypnotic-simple-illustration-calm-relax-and-meditation-concept-photo.jpg",
+    "description": "این مراقبه‌ی فوق العاده رو گوش کن. قلب تو پر از نور و عشق الهی‌ است. احساس زیبایی که هم اکنون نسبت به زندگی داری، نعمت‌ها و برکات فراوان بیشتری را به زندگیت جذب می‌کند.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-4",
+    "title": "آرامش وصف‌ ناپذیر",
+    "type": "calm",
+    "file": "/meditations/4.mp3",
+    "image": "https://libraryitems.insighttimer.com/y0c8v0c9c6h6t4x4e6m5g4f5t4t3e1r4c2v5k2a3/pictures/tiny_rectangle_large.jpeg",
+    "description": "این مراقبه پر از آرامشه و اطمینان قلب رو بهت هدیه می‌ده. حتما گوشش کن",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-5",
+    "title": "اتصال به منبع الهی",
+    "type": "calm",
+    "file": "/meditations/5.mp3",
+    "image": "https://www.chadmc.com/cdn/shop/articles/Popular_Meditation_Techniques_for_Health_and_Relaxation_d3fa89dc-1f62-48c6-a181-d27e953268c2_600x.png?v=1722042437",
+    "description": "این مراقبه‌ی زیبا رو گوش کن. تو به منبع بی‌پایان انرژی و نور متصلی. هوش الهی درون تو جاریه. تو با قدرت‌های کائنات هم‌راستا هستی و تمام کائنات به تو کمک می‌کنند.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-6",
+    "title": "جذب بهترین روابط",
+    "type": "love",
+    "file": "/meditations/6.mp3",
+    "image": "https://www.chadmc.com/cdn/shop/articles/Popular_Meditation_Techniques_for_Health_and_Relaxation_d3fa89dc-1f62-48c6-a181-d27e953268c2_600x.png?v=1722042437",
+    "description": "این مراقبه‌ی لذت‌بخش رو گوش کن. تو در مدار عشق و محبت قرار داری و زندگی‌ات سرشار از عشق شده. این احساسات پر از عشق و امید را به جهان بفرست تا جریان زندگی‌ات را روشن کند.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-7",
+    "title": "شادی عمیق",
+    "type": "love",
+    "file": "/meditations/7.mp3",
+    "image": "https://static.vecteezy.com/system/resources/thumbnails/028/889/843/small_2x/generative-ai-zen-garden-hypnotic-simple-illustration-calm-relax-and-meditation-concept-photo.jpg",
+    "description": "این مراقبه تأثیرگذار را گوش کن و احساس عشق و شادیت را به میدان ارسال کن و اجازه بده که در زندگیت متجلی شود. تمام کیهان با عشق، منتظر یک فرمان از توست",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-8",
+    "title": "مدار عشق",
+    "type": "love",
+    "file": "/meditations/8.mp3",
+    "image": "https://images.squarespace-cdn.com/content/v1/57b5ef68c534a5cc06edc769/1546445075441-D5QNP4G5K00IHKYHZUAA/calm+meditation",
+    "description": "این مراقبه‌ لذت‌بخش رو گوش کن و لبریز از عشق شو. با خدای خودت صحبت کن و عشق الهی رو درونت احساس کن. خداوند همیشه همراهته. پس دل‌آسوده باش",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-9",
+    "title": "عشق خدا",
+    "type": "love",
+    "file": "/meditations/9.mp3",
+    "image": "https://theroyce.com.au/wp-content/uploads/Meditiaion-Image.jpg",
+    "description": "این مراقبه‌ی لذت‌بخش رو گوش کن. بدان که شما  شایسته‌ی عشق و شایسته‌ی بهترین‌ها هستید. وجود شما سرشار از پاکیه. به زودی چیزی رو که قلبت می‌خواهد دریافت می‌کنی.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-10",
+    "title": "فرکانس عشق",
+    "type": "love",
+    "file": "/meditations/10.mp3",
+    "image": "https://libraryitems.insighttimer.com/y0c8v0c9c6h6t4x4e6m5g4f5t4t3e1r4c2v5k2a3/pictures/tiny_rectangle_large.jpeg",
+    "description": "با این مراقبه نیروی قدرتمند عشق رو درونت زنده کن و همسو و هم‌فرکانس شو با قدرت عشق. تمام احساسات ناخوشایند رو کنار بذار و خودت رو دوست داشته باش",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-11",
+    "title": "فایل فرکانسیک صوتی ترکیبی جذب آرزوها",
+    "type": "instrumental",
+    "file": "/meditations/11.mp3",
+    "image": "https://static.vecteezy.com/system/resources/thumbnails/028/889/843/small_2x/generative-ai-zen-garden-hypnotic-simple-illustration-calm-relax-and-meditation-concept-photo.jpg",
+    "description": "این فرکانس برای بیدارسازی شهود، باز کردن راه‌های جدید، و پاکسازی انرژی‌های مسدودکننده است. به رشد شخصی و ذهن باز کمک می‌کنه، که دقیقاً انرژی مشتریه.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "med-12",
+    "title": "فرکانس صوتی ۴۳۲ هرتز برای ماه کامل",
+    "type": "instrumental",
+    "file": "/meditations/12.mp3",
+    "image": "https://www.tsvst.ir/wp-content/uploads/2016/06/bigstock-Sacred-Geometry-Evolution-88893806-1024x768.jpg",
+    "description": " موسیقی خاص با فرکانس ۴۳۲ هرتز برای: 🍀 هم‌راستایی با ارتعاشات طبیعی و افزایش آرامش عمیق درونی. تقویت حس همدلی و عشق و ایجاد حس اتصال بیشتر به خود و جهان.🌟 باز کردن مسیرهای معنوی و تقویت وضوح ذهنی برای تصمیم‌گیری‌های درست.",
+    "duration": 9,
+    "isSuggested": false
+  },
+  {
+    "id": "med-13",
+    "title": "فرکانس ۹۶۳ هرتز | اتصال به آگاهی برتر و منبع",
+    "type": "instrumental",
+    "file": "/meditations/13.mp3",
+    "image": "https://images.squarespace-cdn.com/content/v1/57b5ef68c534a5cc06edc769/1546445075441-D5QNP4G5K00IHKYHZUAA/calm+meditation",
+    "description": "اگه آماده‌ای برای یه شروع تازه، دریافت الهام‌های عمیق و ارتباطی قوی‌تر با کائنات، اتصال به منشأ برکت و فراوانی، این فرکانس انتخاب بی‌نظیریه.",
+    "duration": 5,
+    "isSuggested": false
+  },
+  {
+    "id": "med-14",
+    "title": "فرکانسیک صوتی شرف شمس ",
+    "type": "instrumental",
+    "file": "/meditations/14.mp3",
+    "image": "https://static.vecteezy.com/system/resources/thumbnails/028/889/843/small_2x/generative-ai-zen-garden-hypnotic-simple-illustration-calm-relax-and-meditation-concept-photo.jpg",
+    "description": "موسیقی ویژه با فرکانس 528 هرتز، ارتعاشی قدرتمند برای فراوانی، برکت و قدرت تجلی",
+    "duration": 8,
+    "isSuggested": false
+  },
+  {
+    "id": "med-15",
+    "title": "فرکانسیک صوتی شرف قمر",
+    "type": "instrumental",
+    "file": "/meditations/15.mp3",
+    "image": "https://www.chadmc.com/cdn/shop/articles/Popular_Meditation_Techniques_for_Health_and_Relaxation_d3fa89dc-1f62-48c6-a181-d27e953268c2_600x.png?v=1722042437",
+    "description": "موسیقی ویژه با فرکانس 702 هرتز، ارتعاشی خاص برای آگاهی و گشایش",
+    "duration": 9,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-1",
+    "title": "صدای طبیعت و پرندگان آرامش دهنده",
+    "type": "nature",
+    "file": "/nature/1.mp3",
+    "image": "https://app.akharinkhabar.ir/images/2024/02/06/d6dcd8ad-d5a7-45cd-9302-5ddea9fb2e91.jpeg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-2",
+    "title": "دریای آرام",
+    "type": "nature",
+    "file": "/nature/2.mp3",
+    "image": "https://arga-mag.com/file/img/2021/05/Sea-profile-photo-18-1.jpg",
+    "description": "",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-3",
+    "title": "صدای آرامش بخش باران و پرندگان در جنگل",
+    "type": "nature",
+    "file": "/nature/3.mp3",
+    "image": "https://media.alalam.ir/news/image/original//2016/04/24/alalam_635971211644327385_25f_4x3.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-4",
+    "title": "صدای آرامش بخش جنگل در شب",
+    "type": "nature",
+    "file": "/nature/4.mp3",
+    "image": "https://static.cdn.asset.aparat.com/avt/29901903-8255-b__5982.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-5",
+    "title": "سوختن هیزم و آتش در جنگل ",
+    "type": "nature",
+    "file": "/nature/5.mp3",
+    "image": "https://static.cdn.asset.aparat.com/avt/28138247-9038-b__1771.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-6",
+    "title": "صدای آرام بخش آب در رود خانه",
+    "type": "nature",
+    "file": "/nature/6.mp3",
+    "image": "https://img.tebyan.net/Big/1390/08/21622816317141941521191796020615112521541173.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-7",
+    "title": "صدای آرامش بخش برف و کولاک",
+    "type": "nature",
+    "file": "/nature/7.mp3",
+    "image": "https://cdn.nody.ir/files/2021/12/15/nody-%D8%B9%DA%A9%D8%B3-%D8%A8%D8%B1%D9%81-%D8%AF%D8%B1-%D8%AC%D9%86%DA%AF%D9%84-1639521648.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-8",
+    "title": "صدای آرام بخش بادوزنگوله در میان درختان",
+    "type": "nature",
+    "file": "/nature/8.mp3",
+    "image": "https://cdn.asriran.com/files/fa/news/1399/10/18/1172654_201.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-9",
+    "title": "صدای آرام بخش آبشار ",
+    "type": "nature",
+    "file": "/nature/9.mp3",
+    "image": "https://cdn.entekhab.ir/files/fa/news/1402/12/19/1618239_486.png",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-10",
+    "title": "آتش و جیرجیرک",
+    "type": "nature",
+    "file": "/nature/10.mp3",
+    "image": "https://static.cdn.asset.aparat.com/avt/28138247-9038-b__1771.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-11",
+    "title": "صدای آرامش دهنده صبح بهاری در روستا",
+    "type": "nature",
+    "file": "/nature/11.mp3",
+    "image": "https://i1.delgarm.com/i/828/0002/25/609f5d7944be0.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "nature-12",
+    "title": "صدای آرامش بخش و دلنشین پرندگان در نخلستان",
+    "type": "nature",
+    "file": "/nature/12.mp3",
+    "image": "https://newsmedia.tasnimnews.com/Tasnim/Uploaded/Image/1399/09/02/1399090202463339121656854.jpg",
+    "description": "",
+    "duration": 15,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-1",
+    "title": "01. Dream 1 (Before The Wind Blows It All Away)",
+    "type": "sleep-music",
+    "file": "/sleep/1.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 19,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-2",
+    "title": "Cumulonimbus",
+    "type": "sleep-music",
+    "file": "/sleep/2.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-3",
+    "title": "Dream 2 (Entropy)",
+    "type": "sleep-music",
+    "file": "/sleep/3.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-4",
+    "title": "Path 3",
+    "type": "sleep-music",
+    "file": "/sleep/4.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 11,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-5",
+    "title": "Whose Name Is Written On Water",
+    "type": "sleep-music",
+    "file": "/sleep/5.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 11,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-6",
+    "title": "Patterns (Cypher)",
+    "type": "sleep-music",
+    "file": "/sleep/6.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 3,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-7",
+    "title": "Solo",
+    "type": "sleep-music",
+    "file": "/sleep/7.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 7,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-8",
+    "title": "Aria 1",
+    "type": "sleep-music",
+    "file": "/sleep/8.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 11,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-9",
+    "title": "Return 2 (Song)",
+    "type": "sleep-music",
+    "file": "/sleep/9.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 17,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-10",
+    "title": "Nor Earth, Nor Boundless Sea",
+    "type": "sleep-music",
+    "file": "/sleep/10.mp3",
+    "image": "https://just-music.ir/wp-content/uploads/2019/02/Max-Richter-Ben-Russel-Constellation-1.jpg",
+    "description": "Max Richer",
+    "duration": 19,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-16",
+    "title": "جذب خواسته",
+    "type": "sleep",
+    "file": "/sleep/16.mp3",
+    "image": "https://www.digikala.com/mag/wp-content/uploads/2021/12/01-Sleep-Meditation-Benefits.jpg",
+    "description": "با این مراقبه  در مدار خواسته‌هایت قرار بگیر و با ارتعاش بالا و دل‌آسودگی کامل به خواب برو. خداوند تو رو به بهترین مسیر هدایت می‌کنه. قراره یک عالمه اتفاق خوب برات بیفته و زندگیت سرشار از معجزه‌های قشنگ خواهد شد. ",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-17",
+    "title": "سبک شدن و رهایی",
+    "type": "sleep",
+    "file": "/sleep/17.mp3",
+    "image": "https://parsstock.ir/600/10251/1491652-%D8%B4%D8%A7%D8%AE%D9%87-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B1%D8%AE%D8%AA%D8%A7%D9%86-%D8%B1%D8%A7-%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1-%D8%A2%D8%B3%D9%85%D8%A7%D9%86-%D8%B4%D8%A8-%D8%A8%D8%A7-%D9%85%D8%A7%D9%87-%DA%A9%D8%A7%D9%85%D9%84-%D8%A8%D8%B1-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D8%A2%D8%B1%D8%A7%D9%85-%D8%A8%D8%A8%D8%AE%D8%B4%DB%8C%D8%AF-%DA%86%D8%B4%D9%85-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2-%D8%B2%DB%8C%D8%A8%D8%A7-%D8%A8%D8%A7-%D9%85%D8%A7%D9%87-%D8%A8%D8%B2%D8%B1%DA%AF-%D8%A8%DB%8C%D8%B1%D9%88%D9%86-%D8%A7%D8%B2-%D9%85%D9%86%D8%B2%D9%84-%D8%AF%D8%B1-%D8%B4%D8%A8.jpg",
+    "description": "جملات زیبا و آرامش‌بخش این مراقبه رو گوش کن تا با لذتی وصف‌نشدنی به خواب بری. همه چیز رو رها کن و تمام بار مسئولیت‌ها رو زمین بگذار. امشب یک خواب آرامش‌بخش به خودت هدیه بده و خودت رو به آغوش امن و پر مهر خداوند بسپاررهایی رو احساس کن ",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-18",
+    "title": "مراقبه  جذب خانه رویایی",
+    "type": "sleep",
+    "file": "/sleep/18.mp3",
+    "image": "https://images.khabaronline.ir//images/2016/7/16-7-2-192326FireflyMilkyWayMPark1024.jpg",
+    "description": "با این مراقبه به خاطر وجود امکان خانه‌ی رویاییت خدا رو شکر کن و همراه با گوینده تصورش کن. بابت اینکه می‌تونی به این امکان برسی و اون رو به واقعیت تبدیل کنی خدا رو شکر کن. همه چیز به بهترین شکل برات مهیا می‌شه پس با دل‌آسودگی و ارتعاش بالا به خواب برو ",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-19",
+    "title": "خواب آرامش‌بخش",
+    "type": "sleep",
+    "file": "/sleep/19.mp3",
+    "image": "https://images.khabaronline.ir/images/2016/8/16-8-3-204250CosmicTraveler_Evans_632.jpg",
+    "description": "بار سنگین امروز رو از شانه‌هات به زمین بذار و رها کن. تو شایسته‌ی استراحت هستی. زمان استراحت تو همه چیز به بهترین شکل در حال انجامه. پس آسوده باش و به خوابی عمیق و شیرین برو",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-20",
+    "title": "آهنربای جذب آرزوها",
+    "type": "sleep",
+    "file": "/sleep/20.mp3",
+    "image": "https://www.persian-star.org/wp-content/uploads/2020/11/%D8%A7%D9%86%D8%B4%D8%A7-%D8%B4%D8%A8-%D9%BE%D8%B1-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87.jpg",
+    "description": "با این مراقبه  در مدار خواسته‌هایت قرار بگیر آهنربای جذب خواسته‌هات شو. با ارتعاش بالا و دل‌آسودگی کامل به خواب برو چرا که خداوند تو رو به بهترین مسیر هدایت می‌کنه. قراره یک عالمه اتفاق خوب برات بیفته و زندگیت سرشار از معجزه‌های قشنگ خواهد شد.",
+    "duration": 10,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-21",
+    "title": "داستان صوتی مرغ سعادت برای خواب",
+    "type": "story",
+    "file": "/sleep/21.mp3",
+    "image": "https://setare.com/files/1398/11/28/%D8%B9%DA%A9%D8%B3-%D9%85%D8%A7%D9%87-%D9%88-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-e1638711676347.jpeg",
+    "description": " سعی کنید به راحت ترین حالت دراز بکشید و به این داستان کوتاه خواب اور گوش کنید اگرتونستید از هنذفری استفاده کنید",
+    "duration": 30,
+    "isSuggested": false
+  },
+  {
+    "id": "sleep-22",
+    "title": "مرد تاجری که مخفیانه از هر شهری یک زن میگرفت",
+    "type": "story",
+    "file": "/sleep/22.mp3",
+    "image": "https://www.gfxdownload.ir/uploads/posts/2023-06/nighy-sky5.jpg",
+    "description": " در حکایت امشب سرگذشت مرد تاجری رو خواهیم شنید که مدت طویلی از شهر و دیارش دور میشد و به قصد ازدواج با دیگر زنان",
+    "duration": 45,
+    "isSuggested": false
+  },
+  {
+    "id": "rec-1",
+    "title": "مراقبه صبحگاهی آرامش",
+    "type": "self",
+    "file": "/recommends/1.mp3",
+    "image": "https://www.chetor.com/wp-content/uploads/2019/04/Morning-Meditation.jpg",
+    "description": "امروز انتخاب کن که آگاهانه در آرامش باشی.حسرت گذشته و دغدغه‌ی آینده رو رها کن و همه چیز رو به خدا بسپار. رهایی و آرامشی که تجربه می‌کنی عالی‌ترین و بهترین امکان‌ها رو به سمتت جذب می‌کنه.",
+    "duration": 10,
+    "isSuggested": true
+  },
+  {
+    "id": "rec-2",
+    "title": "مراقبه جذب معجزه",
+    "type": "self",
+    "file": "/recommends/2.mp3",
+    "image": "https://ana.ir/files/fa/news/1403/5/22/615886_531.jpg",
+    "description": "این مراقبه رو گوش کن و ارتعاشت رو بالا ببر. ارتعاشات مثبت تو زندگیت رو دگرگون می‌کنه. به جریان زندگی اعتماد کن چرا که معجزات به صورت ناگهانی در زندگی تو آشکار می‌شوند",
+    "duration": 10,
+    "isSuggested": true
+  },
+  {
+    "id": "rec-3",
+    "title": "مراقبه جذب موفقیت بزرگ",
+    "type": "self",
+    "file": "/recommends/3.mp3",
+    "image": "https://heromag.ir/wp-content/uploads/2023/08/law-of-assumption-vs-law-of-attraction.jpg",
+    "description": "تو قدرتمندتر از چیزی هستی که فکر می‌کنی. این واقعیته. تو توانایی رسیدن به تمام خواسته‌ات رو داری و هر روز در حال نزدیک شدن به موفقیت بزرگ زندگیت هستی. پس از مسیر لذت ببر چون موفقیت بزرگ تو حتمی است.",
+    "duration": 10,
+    "isSuggested": true
+  },
+  {
+    "id": "rec-4",
+    "title": "فرکانس صوتی ۴۳۲ هرتز برای ماه کامل",
+    "type": "self",
+    "file": "/recommends/4.mp3",
+    "image": "https://www.tsvst.ir/wp-content/uploads/2016/06/bigstock-Sacred-Geometry-Evolution-88893806-1024x768.jpg",
+    "description": " موسیقی خاص با فرکانس ۴۳۲ هرتز برای: 🍀 هم‌راستایی با ارتعاشات طبیعی و افزایش آرامش عمیق درونی. تقویت حس همدلی و عشق و ایجاد حس اتصال بیشتر به خود و جهان.🌟 باز کردن مسیرهای معنوی و تقویت وضوح ذهنی برای تصمیم‌گیری‌های درست.",
+    "duration": 9,
+    "isSuggested": true
+  },
+  {
+    "id": "rec-5",
+    "title": "مراقبه جذب نتایج 10 برابری",
+    "type": "self",
+    "file": "/recommends/5.mp3",
+    "image": "https://heromag.ir/wp-content/uploads/2023/08/law-of-assumption-vs-law-of-attraction.jpg",
+    "description": "این مراقبه لذت بخش رو گوش کن. از اینکه در حال رشد و پیشرفت هستی احساس شور و شوق کن. تو در هر لحظه از روز به ثروت بیشتر نزدیک می‌شوی",
+    "duration": 10,
+    "isSuggested": true
+  }
+]

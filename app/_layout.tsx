@@ -1,10 +1,7 @@
-import DeepLinkHandler from "@/components/home/deep-link-handler";
-import NetworkAct from "@/components/home/network-act";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
 import "@/global.css";
 import { persistor, store } from "@/redux/store";
-import { useNetInfo } from "@react-native-community/netinfo";
 // import { Adivery } from "adivery";
 // import { Adivery } from "adivery";
 import { useFonts } from "expo-font";
@@ -31,7 +28,6 @@ export default function RootLayout() {
     // Adivery.configure("596f04bd-f6b5-4d70-9df6-f700e0ac1ab6");
   }, []);
 
-  const netInfo = useNetInfo();
   if (!loaded) {
     // Async font loading only occurs in development.
     return null;
@@ -49,7 +45,6 @@ export default function RootLayout() {
               }}
             >
               <GestureHandlerRootView>
-                <DeepLinkHandler />
                 <Stack
                   screenOptions={{
                     headerBackTitle: "بازگشت",
@@ -88,43 +83,6 @@ export default function RootLayout() {
                     }}
                   />
                   <Stack.Screen
-                    name="text-activity"
-                    options={({ route }: any) => ({
-                      headerShown: true,
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                      headerTitle: route.params?.title ?? "", // 👈 read title from params
-                      headerShadowVisible: false,
-                    })}
-                  />
-                  <Stack.Screen
-                    name="notifications"
-                    options={{
-                      headerShown: true,
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                      headerTitle: "پیام ها",
-                    }}
-                  />
-                  <Stack.Screen
-                    name="streak"
-                    options={{
-                      headerShown: true,
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                      headerTitle: "جانارام",
-                    }}
-                  />
-                  <Stack.Screen
-                    name="train"
-                    options={{
-                      headerShown: true,
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                      headerTitle: "تمرین روز",
-                    }}
-                  />
-                  <Stack.Screen
                     name="auth"
                     options={{
                       headerShown: false,
@@ -159,31 +117,6 @@ export default function RootLayout() {
                   />
 
                   <Stack.Screen
-                    name="chat-bot"
-                    options={{
-                      headerShown: true,
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                      headerTitle: "روانشناس من",
-                      // headerRight(props) {
-                      //   return (
-                      //     <Pressable className="items-center w-10" onPress={() => router.navigate("/chat-history")}>
-                      //       <FontAwesome5 size={24} name="history" color={"#000"} />
-                      //     </Pressable>
-                      //   );
-                      // },
-                    }}
-                  />
-                  <Stack.Screen
-                    name="subscription"
-                    options={{
-                      headerShown: true,
-                      title: "اشتراک روانشناس من",
-                      headerTitleAlign: "center",
-                      headerTitleStyle: { fontFamily: "vazirBold" },
-                    }}
-                  />
-                  <Stack.Screen
                     name="search-page"
                     options={({ route }: any) => {
                       return {
@@ -193,30 +126,6 @@ export default function RootLayout() {
                   />
                   <Stack.Screen
                     name="reports"
-                    options={({ route }: any) => {
-                      return {
-                        headerShown: false,
-                      };
-                    }}
-                  />
-                  <Stack.Screen
-                    name="doctor-det"
-                    options={({ route }: any) => {
-                      return {
-                        headerShown: false,
-                      };
-                    }}
-                  />
-                  {/* <Stack.Screen
-                    name="my-appointments"
-                    options={({ route }: any) => {
-                      return {
-                        headerShown: false,
-                      };
-                    }}
-                  /> */}
-                  <Stack.Screen
-                    name="reviews"
                     options={({ route }: any) => {
                       return {
                         headerShown: false,
@@ -242,7 +151,6 @@ export default function RootLayout() {
                   />
                 </Stack>
                 <StatusBar barStyle="dark-content" backgroundColor={"#fff"} />
-                {!netInfo.isConnected && <NetworkAct />}
               </GestureHandlerRootView>
             </SafeAreaProvider>
           </AudioPlayerProvider>

@@ -1,7 +1,6 @@
 import { Meditation } from "@/types";
 import { toPersianDigits } from "@/utils/persian";
 // import { Adivery } from "adivery";
-import { usePro } from "@/hooks/usePro";
 import { router } from "expo-router";
 import React, { useCallback } from "react";
 import { Dimensions, TouchableOpacity, View } from "react-native";
@@ -24,17 +23,13 @@ interface IVStackProps extends React.ComponentProps<typeof VStack> {
 }
 
 const SleepCourseCard: React.FC<IVStackProps> = ({ item, index }) => {
-  const { handleOpenNotProModal, isProActive } = usePro();
 
   const handleCardPress = useCallback(() => {
-    if (item.isPro && !isProActive) return handleOpenNotProModal();
     // showInterstitial();
     router.push({ pathname: "/player", params: { id: `${item.id}` } });
   }, [
     item.id,
     item.isPro,
-    isProActive,
-    handleOpenNotProModal,
     // showInterstitial,
   ]);
   return (

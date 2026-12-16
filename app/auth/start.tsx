@@ -2,21 +2,16 @@ import { Button, ButtonText } from "@/components/ui/button";
 import Logo from "@/components/ui/logo";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { setIsInitialized } from "@/redux/intialize/initialize-slice";
 import { router } from "expo-router";
 import React from "react";
 import { Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useDispatch } from "react-redux";
 
 const Start = () => {
   const insets = useSafeAreaInsets();
-  const dispatch = useDispatch();
 
   const handleInitialize = () => {
-    dispatch(setIsInitialized(true));
-    router.replace("/");
-    // router.push("/auth/login");
+    router.push("/auth/mood-tracking");
   };
   return (
     <VStack

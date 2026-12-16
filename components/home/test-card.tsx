@@ -1,4 +1,3 @@
-import { useAppSelector } from "@/hooks/useAppSelector";
 import { useCustomToast } from "@/hooks/useToast";
 import { router } from "expo-router";
 import React, { memo } from "react";
@@ -12,9 +11,6 @@ import { VStack } from "../ui/vstack";
 
 const TestCard: React.FC = (props) => {
   const toast = useCustomToast();
-  const notificationCount = useAppSelector(
-    (state) => state.notification.unReadNotifications
-  );
   return (
     <Pressable
       className=" rounded-full"
@@ -22,15 +18,6 @@ const TestCard: React.FC = (props) => {
         router.navigate("/tests");
       }}
     >
-      {/* شماره بالای کارت */}
-      {notificationCount > 0 && (
-        <VStack className="absolute bg-primary-500 -top-1.5 w-7 h-7 justify-center items-center rounded-full z-50 -left-1.5">
-          <Text className="font-vazirBold text-md text-white">
-            {notificationCount}
-          </Text>
-        </VStack>
-      )}
-
       {/* بدنه کارت */}
       <LinearGradient
         colors={["#87B7D7", "#E1EDF5"]}

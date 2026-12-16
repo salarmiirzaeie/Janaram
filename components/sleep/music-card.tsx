@@ -1,12 +1,10 @@
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
-import { usePlansQuery } from "@/services/upgrade/upgrade-adapter";
 import { Meditation } from "@/types";
 import { Entypo } from "@expo/vector-icons";
 // import { Adivery } from "adivery";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { Image, Text } from "react-native";
-import { useDispatch } from "react-redux";
 import { Badge, BadgeText } from "../ui/badge";
 import { HStack } from "../ui/hstack";
 import { Pressable } from "../ui/pressable";
@@ -16,27 +14,11 @@ import { VStack } from "../ui/vstack";
 const MusicCard = ({ item }: { item: Meditation }) => {
   const { track: currentTrack, loadTrack, isPlaying } = useAudioPlayer();
   const [isLoading, setLoading] = useState(false);
-  const { data: plans } = usePlansQuery(null);
-  const proPlan = plans?.data.plans?.find((plan) => plan.name === "unlimited");
-  const dispatch = useDispatch();
   const isCurrentlyPlaying = currentTrack?.id === item.id && isPlaying;
 
-  const handleOpenNotProModal = () => {
-    dispatch({
-      type: "pro/setShowNotProModal",
-      payload: {
-        message: "🌙 این مدیتیشن مخصوص کاربران Pro است",
-        showNotProModal: true,
-      },
-    });
-  };
   const handlePlay = async () => {
     setLoading(true);
     if (item.id) {
-      if (item.isPro && !proPlan?.isActive) {
-        handleOpenNotProModal();
-        return;
-      }
       // if (!proPlan?.isActive) {
       //   showAd();
       // }
@@ -49,10 +31,6 @@ const MusicCard = ({ item }: { item: Meditation }) => {
       key={item.id}
       className="rounded-2xl bg-background-800 px-4 h-20 items-center mb-3 active:opacity-70"
       onPress={() => {
-        if (item.isPro && !proPlan?.isActive) {
-          handleOpenNotProModal();
-          return;
-        }
         // if (!proPlan?.isActive) {
         //   showAd();
         // }

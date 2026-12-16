@@ -1,4 +1,3 @@
-import AnalyzeModal from "@/components/chat/analyze-modal";
 import MinimalChart from "@/components/home/minimal-chart";
 import MoodBarChart from "@/components/reports/mood-bar-chart";
 import MoodLogger from "@/components/reports/moodLogger";
@@ -6,8 +5,7 @@ import { HStack } from "@/components/ui/hstack";
 import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { useGetMoodReportQuery } from "@/services/report/report-adapter";
-import { usePlansQuery } from "@/services/upgrade/upgrade-adapter";
+import { useMood } from "@/hooks/useMood";
 import { moods as moodsEmoji, prepareBarData, prepareLineDataForLastMonth } from "@/utils/mood";
 import { AntDesign, Feather, Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -16,23 +14,16 @@ import { Dimensions, FlatList, Image, StatusBar, TouchableOpacity, View } from "
 import { LineChart } from "react-native-chart-kit";
 import { LinearGradient } from "react-native-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useDispatch } from "react-redux";
-import { colors } from "./(tabs)/psychologist";
+const colors = {
+  gray: { 100: "#F3F4F6", 200: "#E5E7EB", 600: "#4B5563", 700: "#374151", 800: "#1F2937" },
+};
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const CHART_WIDTH = SCREEN_WIDTH - 64;
 
 // ========== کامپوننت مجزا برای دکمه تحلیل ==========
 const ActionButtons = React.memo(
-  ({
-    isProActive,
-    onAnalyzePersonality,
-    onTests,
-  }: {
-    isProActive: boolean;
-    onAnalyzePersonality: () => void;
-    onTests: () => void;
-  }) => {
+  ({ onTests }: { onTests: () => void }) => {
     return (
       <LinearGradient
         colors={["#FFFFFF", "#F9F9FF"]}
@@ -182,48 +173,17 @@ const MoodFrequencyCard = React.memo(({ barData }: { barData: any }) => (
 
 // ========== کامپوننت اصلی ==========
 const Reports = () => {
-  const { data, isLoading } = useGetMoodReportQuery({ page: 1, limit: 30 });
-  const { data: plans } = usePlansQuery(null);
-  const dispatch = useDispatch();
-  const [analyze, showAnalyze] = useState(false);
+  const { moods } = useMood();
+  const isLoading = false;
 
   // ========== محاسبات با useMemo ==========
-  const moodsData = useMemo(() => data?.data || [], [data?.data]);
+  const moodsData = useMemo(() => moods, [moods]);
   const barData = useMemo(() => prepareBarData(moodsData), [moodsData]);
   const lineData = useMemo(() => prepareLineDataForLastMonth(moodsData), [moodsData]);
 
-  const proPlan = useMemo(() => plans?.data?.plans?.find((plan) => plan.name === "unlimited"), [plans?.data?.plans]);
-  const isProActive = useMemo(() => proPlan?.isActive || false, [proPlan?.isActive]);
-
   // ========== هندلرها با useCallback ==========
-  const handleAnalyzeMyPersonality = useCallback(() => {
-    showAnalyze(true);
-  }, []);
-
-  const handleOpenNotProModal = useCallback(() => {
-    dispatch({
-      type: "pro/setShowNotProModal",
-      payload: {
-        message: "ابزار تحلیل شخصیت من مخصوص کاربران Pro می‌باشد.",
-        showNotProModal: true,
-      },
-    });
-  }, [dispatch]);
-
-  const handleAnalyzePress = useCallback(() => {
-    if (!isProActive) {
-      handleOpenNotProModal();
-    } else {
-      handleAnalyzeMyPersonality();
-    }
-  }, [isProActive, handleOpenNotProModal, handleAnalyzeMyPersonality]);
-
   const handleTestsPress = useCallback(() => {
     router.push("/tests");
-  }, []);
-
-  const handleCloseAnalyze = useCallback(() => {
-    showAnalyze(false);
   }, []);
 
   // ========== سکشن‌ها برای FlatList (بدون انیمیشن) ==========
@@ -232,11 +192,7 @@ const Reports = () => {
       {
         id: "actions",
         component: (
-          <ActionButtons
-            isProActive={isProActive}
-            onAnalyzePersonality={handleAnalyzePress}
-            onTests={handleTestsPress}
-          />
+          <ActionButtons onTests={handleTestsPress} />
         ),
       },
       {
@@ -284,7 +240,7 @@ const Reports = () => {
         component: <MoodLogger />,
       },
     ];
-  }, [isProActive, handleAnalyzePress, handleTestsPress, lineData, moodsData, barData]);
+  }, [handleTestsPress, lineData, moodsData, barData]);
 
   // ========== رندر هر سکشن (بدون انیمیشن) ==========
   const renderSection = useCallback(({ item }: { item: (typeof sections)[0] }) => {
@@ -361,7 +317,6 @@ const Reports = () => {
         removeClippedSubviews={true}
       />
 
-      {analyze && <AnalyzeModal visible={analyze} onClose={handleCloseAnalyze} />}
     </SafeAreaView>
   );
 };

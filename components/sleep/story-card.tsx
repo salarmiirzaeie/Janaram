@@ -1,4 +1,3 @@
-import { usePro } from "@/hooks/usePro";
 import { Feather, MaterialIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useCallback } from "react";
@@ -9,10 +8,8 @@ import { HStack } from "../ui/hstack";
 import { Text } from "../ui/text";
 
 const StoryCard = ({ item }: { item: any; index: number }) => {
-  const { handleOpenNotProModal, isProActive } = usePro();
 
   const handlePress = useCallback(() => {
-    if (item.isPro && !isProActive) return handleOpenNotProModal();
     // showInterstitial();
     router.push({
       pathname: "/player",

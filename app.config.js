@@ -1,44 +1,27 @@
-// dotenv.config();
-// dotenv.config({ path: ".env.local" });
-
-const isBazaar = process.env.APP_VARIANT === "bazaar";
+// Serverless build: Android only, no backend, no OTA update server, no store billing.
 const appVersion = "1.2.4";
-const runtimeVersion = isBazaar
-  ? `bazaar-${appVersion}`
-  : `myket-${appVersion}`;
-
-// Baked into native code at prebuild time — changing this alone does not update installed builds.
-const updatesUrl = "https://janaram.ir/api/updates/manifest";
 
 export default {
   expo: {
     name: "جانارام",
     slug: "Janaram",
     version: appVersion,
-    runtimeVersion,
+    runtimeVersion: appVersion,
 
     orientation: "portrait",
     icon: "./assets/images/icon.png",
     scheme: "janaram",
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
-    platforms: ["ios", "android"],
+    platforms: ["android"],
 
-    // ADD THIS - Include all assets
     assetBundlePatterns: ["**/*"],
-    ios: {
-      supportsTablet: false,
-      bundleIdentifier: "com.salarmiirzapour.Janaram",
-      buildNumber: "1.2.4",
-    },
 
     android: {
       adaptiveIcon: {
         foregroundImage: "./assets/images/adaptive-icon.png",
         backgroundColor: "#ffffff",
       },
-
-      googleServicesFile: "./google-services.json",
 
       edgeToEdgeEnabled: true,
 
@@ -47,13 +30,11 @@ export default {
       permissions: [
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.MODIFY_AUDIO_SETTINGS",
+        // advertising id, used by the ad SDK (adivery)
         "com.google.android.gms.permission.AD_ID",
       ],
 
-      blockedPermissions: [
-        "android.permission.SYSTEM_ALERT_WINDOW",
-        "android.permission.RECORD_AUDIO",
-      ],
+      blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.RECORD_AUDIO"],
 
       intentFilters: [
         {
@@ -74,11 +55,6 @@ export default {
 
     plugins: [
       "expo-router",
-
-      // CONDITIONAL STORE PLUGIN
-      ...(isBazaar
-        ? ["./plugins/withPoolakey"]
-        : ["./plugins/withMyketBilling"]),
 
       "expo-notifications",
 
@@ -107,11 +83,7 @@ export default {
         "expo-build-properties",
         {
           android: {
-            removePermissions: [
-              "android.permission.SYSTEM_ALERT_WINDOW",
-              "android.permission.RECORD_AUDIO",
-            ],
-            usesCleartextTraffic: true,
+            removePermissions: ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.RECORD_AUDIO"],
           },
         },
       ],
@@ -120,18 +92,9 @@ export default {
     extra: {
       router: {},
 
-      appVariant: process.env.APP_VARIANT,
-
       eas: {
         projectId: "debb88c7-8a40-450b-8578-7a14c9bb202a",
       },
-    },
-
-    updates: {
-      url: updatesUrl,
-      enabled: true,
-      fallbackToCacheTimeout: 30000,
-      checkAutomatically: "ON_LOAD",
     },
   },
 };

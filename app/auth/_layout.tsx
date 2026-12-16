@@ -6,19 +6,7 @@ const _layout = () => {
   return (
     <SafeAreaView className="flex-1">
       <Stack>
-        <Stack.Screen
-          name="login"
-          options={{
-            headerShown: false,
-          }}
-        />
 
-        <Stack.Screen
-          name="verifyOTP"
-          options={{
-            headerShown: false,
-          }}
-        />
         <Stack.Screen
           name="start"
           options={{
@@ -39,24 +27,6 @@ const _layout = () => {
         />
         <Stack.Screen
           name="mood-tracking"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="personalizing"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="robot-introduce"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="enter-name"
           options={{
             headerShown: false,
           }}

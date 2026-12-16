@@ -1,15 +1,14 @@
-import { useGetMoodReportQuery } from "@/services/report/report-adapter";
+import { useMood } from "@/hooks/useMood";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "../ui/text";
 import { MoodLogItem } from "./MoodLogItem";
 
 export default function MoodLogger() {
-  const { data, isLoading } = useGetMoodReportQuery({ page: 1, limit: 30 });
+  const { moods } = useMood();
 
-  const logs = data?.data || [];
-  const sortedLogs = logs
-    ?.filter((log) => log.mood !== null)
+  const sortedLogs = moods
+    .filter((log) => log.mood !== null)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (

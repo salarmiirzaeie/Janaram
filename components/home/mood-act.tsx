@@ -1,4 +1,4 @@
-import { useSetMoodMutation } from "@/services/mood/mood-adapter";
+import { useMood } from "@/hooks/useMood";
 import { moods } from "@/utils/mood";
 import { format as formatJalali } from "date-fns-jalali";
 import React, { useState } from "react";
@@ -25,23 +25,17 @@ import { VStack } from "../ui/vstack";
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  handleStreakModal: () => void;
 }
 
-const MoodAct: React.FC<Props> = ({ isOpen, onClose, handleStreakModal }) => {
-  const [setMood, { isLoading }] = useSetMoodMutation();
-  const [moodState, setMoodState] = useState(0);
-  const [note, setNote] = useState("");
+const MoodAct: React.FC<Props> = ({ isOpen, onClose }) => {
+  const { today, saveMood } = useMood();
+  const isLoading = false;
+  const [moodState, setMoodState] = useState(today?.mood ?? 0);
+  const [note, setNote] = useState(today?.note ?? "");
 
   const handleSave = () => {
-    setMood({ mood: moodState, note })
-      .unwrap()
-      .then((res) => {
-        onClose();
-        if (res.data.isTodayFirstMood) {
-          handleStreakModal();
-        }
-      });
+    saveMood(moodState, note);
+    onClose();
   };
 
   return (
