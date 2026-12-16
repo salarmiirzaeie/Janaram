@@ -18,12 +18,13 @@ type RawMeditation = {
   isSuggested?: boolean;
 };
 
-const toMeditation = (m: RawMeditation & Record<string, any>): Meditation => ({
-  ...m,
-  file2: audioUrl(m.file),
-  image2: audioUrl(m.image),
-  isPro: false,
-});
+// file2/image2 are getters so the Backblaze download token (fetched at app start) is picked up
+// at the moment an item is rendered or played, not when this module loads.
+const toMeditation = (m: RawMeditation & Record<string, any>): Meditation =>
+  Object.defineProperties({ ...m, isPro: false } as any, {
+    file2: { get: () => audioUrl(m.file), enumerable: true },
+    image2: { get: () => audioUrl(m.image), enumerable: true },
+  }) as Meditation;
 
 export const meditations: Meditation[] = (meditationsJson as RawMeditation[]).map(toMeditation);
 export const breathings: Meditation[] = (breathingsJson as any[]).map(toMeditation);

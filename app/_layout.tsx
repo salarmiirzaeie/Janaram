@@ -6,8 +6,9 @@ import { persistor, store } from "@/redux/store";
 // import { Adivery } from "adivery";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import { useEffect } from "react";
-import { I18nManager, StatusBar } from "react-native";
+import { initAudioAuth } from "@/constants/audio";
+import { useEffect, useState } from "react";
+import { AppState, I18nManager, StatusBar } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -22,13 +23,20 @@ export default function RootLayout() {
     vazirBold: require("@/assets/fonts/vazir-bold.ttf"),
     iranSans: require("@/assets/fonts/Iranian-sans.ttf"),
   });
+  // Wait (max 5 s, so the app still opens offline) for the Backblaze download token.
+  const [audioReady, setAudioReady] = useState(false);
+  useEffect(() => {
+    Promise.race([initAudioAuth(), new Promise((r) => setTimeout(r, 5000))]).finally(() => setAudioReady(true));
+    const sub = AppState.addEventListener("change", (s) => s === "active" && initAudioAuth());
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     I18nManager.allowRTL(false);
     I18nManager.forceRTL(false);
     // Adivery.configure("596f04bd-f6b5-4d70-9df6-f700e0ac1ab6");
   }, []);
 
-  if (!loaded) {
+  if (!loaded || !audioReady) {
     // Async font loading only occurs in development.
     return null;
   }
