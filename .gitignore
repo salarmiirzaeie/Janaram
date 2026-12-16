@@ -82,4 +82,6 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# @end expo-cli!.env.example
+# @end expo-cli
+
+!.env.example
