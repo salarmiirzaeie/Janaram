@@ -3,10 +3,15 @@
 // Files are expected at `${AUDIO_BASE_URL}<file>` where <file> is the `file` field of the item in
 // content/*.json (for example "/sleep/3.mp3").
 //
-// To use free GitHub hosting, create a public repo (e.g. salarmiirzaeie/janaram-assets) containing the
-// folders meditations/, nature/, sleep/, recommends/ (and breathing/ if you export breathing exercises),
-// then point this at the jsDelivr CDN address of that repo:
-//   export const AUDIO_BASE_URL = "https://cdn.jsdelivr.net/gh/salarmiirzaeie/janaram-assets@main";
-export const AUDIO_BASE_URL = "https://janaram.s3.ir-thr-at1.arvanstorage.ir/janaram-assets";
+// The files live in the public GitHub repo salarmiirzaeie/audio-files (folders meditations/, sleep/,
+// recommends/ ...), served for free through the jsDelivr CDN.
+export const AUDIO_BASE_URL = "https://cdn.jsdelivr.net/gh/salarmiirzaeie/audio-files@main";
 
-export const audioUrl = (file: string) => (/^https?:\/\//.test(file) ? file : `${AUDIO_BASE_URL}${file}`);
+// jsDelivr refuses GitHub files bigger than ~20 MB, so these are served straight from GitHub instead.
+const RAW_BASE_URL = "https://raw.githubusercontent.com/salarmiirzaeie/audio-files/main";
+const LARGE_FILES = new Set(["/meditations/11.mp3", "/meditations/15.mp3", "/sleep/21.mp3", "/sleep/22.mp3"]);
+
+export const audioUrl = (file: string) => {
+  if (/^https?:\/\//.test(file)) return file;
+  return `${LARGE_FILES.has(file) ? RAW_BASE_URL : AUDIO_BASE_URL}${file}`;
+};
