@@ -6,7 +6,7 @@
 // (https://fXXX.backblazeb2.com/file/janaram) - "f005" below is only a guess.
 //
 // Later we can move to GitHub Releases (scripts/upload-assets.sh): set HOST = "github" below.
-const HOST: "backblaze" | "github" = "backblaze";
+const HOST = "backblaze" as "backblaze" | "github";
 
 const BACKBLAZE_BASE_URL = "https://f005.backblazeb2.com/file/janaram";
 const GITHUB_BASE_URL = "https://github.com/salarmiirzaeie/janaram-assets/releases/download/v1";
