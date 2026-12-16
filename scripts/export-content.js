@@ -66,7 +66,7 @@ const out = (name, data) => {
       duration: b.duration,
       exhaleDuration: b.exhaleDuration || 5000,
       inhaleDuration: b.inhaleDuration || 5000,
-      holdDuration: b.holdDuration || 5000,
+      holdDuration: b.holdDuration || 0,
     }))
   );
 

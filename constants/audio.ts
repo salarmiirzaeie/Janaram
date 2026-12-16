@@ -7,11 +7,9 @@
 // recommends/ ...), served for free through the jsDelivr CDN.
 export const AUDIO_BASE_URL = "https://cdn.jsdelivr.net/gh/salarmiirzaeie/audio-files@main";
 
-// jsDelivr refuses GitHub files bigger than ~20 MB, so these are served straight from GitHub instead.
-const RAW_BASE_URL = "https://raw.githubusercontent.com/salarmiirzaeie/audio-files/main";
-const LARGE_FILES = new Set(["/meditations/11.mp3", "/meditations/15.mp3", "/sleep/21.mp3", "/sleep/22.mp3"]);
-
-export const audioUrl = (file: string) => {
-  if (/^https?:\/\//.test(file)) return file;
-  return `${LARGE_FILES.has(file) ? RAW_BASE_URL : AUDIO_BASE_URL}${file}`;
-};
+// NOTE: the real catalogue (content/*.json, exported from the old database) uses the original upload
+// paths such as /meditations/<uuid>.mp3, /images/<uuid>.jpg, /breathings/<uuid>.mp3. The full list is in
+// content/required-files.txt: copy those files into the repo above under the same paths.
+// jsDelivr refuses GitHub files bigger than ~20 MB; for such files use raw.githubusercontent.com instead:
+//   https://raw.githubusercontent.com/salarmiirzaeie/audio-files/main<file>
+export const audioUrl = (file: string) => (/^https?:\/\//.test(file) ? file : `${AUDIO_BASE_URL}${file}`);
