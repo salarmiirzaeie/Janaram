@@ -1,6 +1,6 @@
 # Janaram (جانارام)
 
-A Persian-language mental-wellness app for Android and iOS: daily mood tracking with charts, guided meditations and breathing exercises, and sleep sounds.
+A Persian-language mental-wellness app for Android: daily mood tracking with charts, guided meditations and breathing exercises, and sleep sounds.
 
 Built with **React Native 0.79, Expo 53, TypeScript**.
 
@@ -49,17 +49,17 @@ State is held in Redux Toolkit and persisted with `redux-persist` and AsyncStora
 
 ```bash
 npm install
-npx expo start           # then press a (Android) or i (iOS), or scan the QR code
+npx expo start           # then press a (Android) or scan the QR code
 ```
 
-No `.env` file or API URL is needed. If you build for iOS, run `npx pod-install` (or `npx expo prebuild`) once so the committed `ios/Podfile.lock` drops the removed `react-native-otp-verify` pod.
+No `.env` file or API URL is needed. This branch targets Android only (the `ios/` project was removed).
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npm start` | start the Expo dev server |
-| `npm run android` / `npm run ios` | run on a device or emulator |
+| `npm run android` | run on a device or emulator |
 | `npm test` | unit tests (Jest and jest-expo) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | `expo lint` |

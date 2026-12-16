@@ -4,14 +4,11 @@
     "slug": "Janaram",
     "version": "1.0.7",
     "orientation": "portrait",
+    "platforms": ["android", "web"],
     "icon": "./assets/images/icon.png",
     "scheme": "janaram",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.salarmiirzapour.Janaram"
-    },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
