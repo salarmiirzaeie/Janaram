@@ -1,4 +1,5 @@
 import NowPlayingBar from "@/components/ui/play-bar";
+import { audioUrl } from "@/constants/audio";
 import { Audio, AVPlaybackStatus, InterruptionModeAndroid } from "expo-av";
 import { useSegments } from "expo-router";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
@@ -78,7 +79,7 @@ export const AudioPlayerProvider = ({ children }: { children: React.ReactNode })
       }
 
       const source = {
-        uri: `https://janaram.s3.ir-thr-at1.arvanstorage.ir/janaram-assets${newTrack.id}.mp3`,
+        uri: audioUrl(newTrack.id),
       };
 
       const { sound } = await Audio.Sound.createAsync(source, { shouldPlay: true });
